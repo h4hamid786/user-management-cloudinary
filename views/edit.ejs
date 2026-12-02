@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+</head>
+<body>
+
+    <h1>Update User</h1>
+
+    <form
+        action="/update-user/<%= user._id %>"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <label>Name:</label>
+
+        <input
+            type="text"
+            name="name"
+            value="<%= user.name %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Email:</label>
+
+        <input
+            type="email"
+            name="email"
+            value="<%= user.email %>"
+            required
+        >
+
+        <br><br>
+
+        <h3>Current Profile Image</h3>
+
+        <img
+            src="<%= user.profileimage %>"
+            width="150"
+            height="150"
+            alt="Profile Image"
+        >
+
+        <br><br>
+
+        <label>Replace Profile Image:</label>
+
+        <input
+            type="file"
+            name="profileimage"
+            accept="image/*"
+        >
+
+        <br><br>
+
+        <h3>Current Resume</h3>
+
+        <a href="<%= user.resume %>" target="_blank">
+            View Current Resume
+        </a>
+
+        <br><br>
+
+        <label>Replace Resume:</label>
+
+        <input
+            type="file"
+            name="resume"
+            accept="application/pdf"
+        >
+
+        <br><br>
+
+        <button type="submit">Update User</button>
+
+    </form>
+
+    <br>
+
+    <a href="/users">Back to Users</a>
+
+</body>
+</html>

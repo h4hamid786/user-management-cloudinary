@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+</head>
+<body>
+
+    <h1>All Users</h1>
+
+    <a href="/">Add New User</a>
+
+    <hr>
+
+    <% users.forEach(user => { %>
+
+        <div>
+
+            <h2><%= user.name %></h2>
+
+            <p>Email: <%= user.email %></p>
+
+            <img
+                src="<%= user.profileimage %>"
+                width="150"
+                height="150"
+                alt="Profile Image"
+            >
+
+            <br><br>
+
+            <a href="<%= user.resume %>" target="_blank">
+                View Resume
+            </a>
+
+            <br><br>
+
+            <a href="/edit-user/<%= user._id %>">
+                Edit User
+            </a>
+
+            <form
+                action="/delete-user/<%= user._id %>"
+                method="POST"
+            >
+
+                <button type="submit">Delete User</button>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+    <% }) %>
+
+</body>
+</html>
